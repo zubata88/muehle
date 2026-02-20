@@ -1,24 +1,26 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import Game from './components/Game';
+import { Player } from './constants';
 
 function App() {
+  const [wins, setWins] = useState({ [Player.WHITE]: 0, [Player.BLACK]: 0 });
+
+  const handleWin = (winner: Player) => {
+    setWins(prevWins => ({
+      ...prevWins,
+      [winner]: prevWins[winner] + 1
+    }));
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Mills Game (Mühle)</h1>
       </header>
+      <main>
+        <Game wins={wins} onWin={handleWin} />
+      </main>
     </div>
   );
 }
